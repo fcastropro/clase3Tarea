@@ -1,0 +1,26 @@
+@model Cliente
+@{
+    ViewData["Title"] = "Detalle cliente";
+}
+<section class="card">
+    <h1>Detalle del cliente</h1>
+    <div class="detail-grid">
+        <strong>ID</strong><span>@Model.Id</span>
+        <strong>Cédula</strong><span>@Model.Cedula</span>
+        <strong>Nombres</strong><span>@Model.Nombres</span>
+        <strong>Apellidos</strong><span>@Model.Apellidos</span>
+        <strong>Email</strong><span>@Model.Email</span>
+        <strong>Teléfono</strong><span>@Model.Telefono</span>
+        <strong>Dirección</strong><span>@Model.Direccion</span>
+        <strong>Ciudad</strong><span>@Model.Ciudad</span>
+        <strong>Provincia</strong><span>@Model.Provincia</span>
+        <strong>Fecha de nacimiento</strong><span>@Model.FechaNacimiento.ToString("yyyy-MM-dd")</span>
+        <strong>Género</strong><span>@Model.Genero</span>
+        <strong>Estado</strong><span>@(Model.Estado ? "Activo" : "Inactivo")</span>
+        <strong>Fecha de registro</strong><span>@Model.FechaRegistro.ToString("yyyy-MM-dd HH:mm")</span>
+    </div>
+    <div class="form-actions">
+        <a asp-action="Editar" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+        <a asp-action="Index" class="btn btn-light">Volver</a>
+    </div>
+</section>

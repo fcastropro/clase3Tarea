@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Clientes CRUD</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="container nav">
+            <a asp-controller="Clientes" asp-action="Index" class="brand">Clientes CRUD</a>
+            <a asp-controller="Clientes" asp-action="Crear" class="btn btn-light">Nuevo cliente</a>
+        </div>
+    </header>
+    <main class="container page">
+        @RenderBody()
+    </main>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

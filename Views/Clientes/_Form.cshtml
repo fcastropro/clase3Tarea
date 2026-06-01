@@ -1,0 +1,62 @@
+@model Cliente
+<div class="grid-form">
+    <div>
+        <label asp-for="Cedula"></label>
+        <input asp-for="Cedula" />
+        <span asp-validation-for="Cedula"></span>
+    </div>
+    <div>
+        <label asp-for="Nombres"></label>
+        <input asp-for="Nombres" />
+        <span asp-validation-for="Nombres"></span>
+    </div>
+    <div>
+        <label asp-for="Apellidos"></label>
+        <input asp-for="Apellidos" />
+        <span asp-validation-for="Apellidos"></span>
+    </div>
+    <div>
+        <label asp-for="Email"></label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+    </div>
+    <div>
+        <label asp-for="Telefono"></label>
+        <input asp-for="Telefono" />
+        <span asp-validation-for="Telefono"></span>
+    </div>
+    <div>
+        <label asp-for="Direccion"></label>
+        <input asp-for="Direccion" />
+        <span asp-validation-for="Direccion"></span>
+    </div>
+    <div>
+        <label asp-for="Ciudad"></label>
+        <input asp-for="Ciudad" />
+        <span asp-validation-for="Ciudad"></span>
+    </div>
+    <div>
+        <label asp-for="Provincia"></label>
+        <input asp-for="Provincia" />
+        <span asp-validation-for="Provincia"></span>
+    </div>
+    <div>
+        <label asp-for="FechaNacimiento"></label>
+        <input asp-for="FechaNacimiento" type="date" />
+        <span asp-validation-for="FechaNacimiento"></span>
+    </div>
+    <div>
+        <label asp-for="Genero"></label>
+        <select asp-for="Genero">
+            <option value="">Seleccione</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Femenino">Femenino</option>
+            <option value="Otro">Otro</option>
+        </select>
+        <span asp-validation-for="Genero"></span>
+    </div>
+    <div class="check-row">
+        <input asp-for="Estado" />
+        <label asp-for="Estado">Activo</label>
+    </div>
+</div>

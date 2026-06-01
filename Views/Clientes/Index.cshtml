@@ -1,0 +1,57 @@
+@model List<Cliente>
+@{
+    ViewData["Title"] = "Clientes";
+}
+<section class="card">
+    <div class="header-actions">
+        <div>
+            <h1>Gestión de clientes</h1>
+            <p>CRUD web creado en C# con ASP.NET Core MVC y MySQL.</p>
+        </div>
+        <a asp-action="Crear" class="btn btn-primary">Registrar cliente</a>
+    </div>
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert">@TempData["Mensaje"]</div>
+    }
+    <form asp-action="Index" method="get" class="search-form">
+        <input type="text" name="busqueda" value="@ViewBag.Busqueda" placeholder="Buscar por cédula, nombres, apellidos, email o ciudad" />
+        <button type="submit" class="btn btn-secondary">Buscar GET</button>
+        <a asp-action="Index" class="btn btn-light">Limpiar</a>
+    </form>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cédula</th>
+                    <th>Cliente</th>
+                    <th>Email</th>
+                    <th>Teléfono</th>
+                    <th>Ciudad</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var cliente in Model)
+                {
+                    <tr>
+                        <td>@cliente.Id</td>
+                        <td>@cliente.Cedula</td>
+                        <td>@cliente.Nombres @cliente.Apellidos</td>
+                        <td>@cliente.Email</td>
+                        <td>@cliente.Telefono</td>
+                        <td>@cliente.Ciudad</td>
+                        <td>@(cliente.Estado ? "Activo" : "Inactivo")</td>
+                        <td class="actions">
+                            <a asp-action="Detalle" asp-route-id="@cliente.Id">Ver</a>
+                            <a asp-action="Editar" asp-route-id="@cliente.Id">Editar</a>
+                            <a asp-action="Eliminar" asp-route-id="@cliente.Id">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

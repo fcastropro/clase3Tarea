@@ -1,0 +1,17 @@
+@model Cliente
+@{
+    ViewData["Title"] = "Editar cliente";
+}
+<section class="card">
+    <h1>Editar cliente</h1>
+    <form asp-action="Editar" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="FechaRegistro" />
+        <partial name="_Form" model="Model" />
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Actualizar POST</button>
+            <a asp-action="Index" class="btn btn-light">Cancelar</a>
+        </div>
+    </form>
+</section>
